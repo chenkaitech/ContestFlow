@@ -87,15 +87,16 @@ footer{font-size:.86rem;color:var(--copy);padding:35px 0}
  .hero-body{display:flex;flex-direction:column;align-items:stretch;gap:40px;padding:52px 0 64px}
  .lead{text-align:center;padding:0}.lead .intro{margin:20px auto 0;max-width:26em}
  .lead-action{justify-content:center;margin-top:24px;gap:13px}
- .art .screen{width:min(66vw,265px);transform:rotate(2deg)}.route{width:min(152%,665px)}
+ .art .screen{width:min(66vw,265px);transform:rotate(2deg)}.route{width:min(133%,665px)}
  h1,[lang=en] h1{font-size:clamp(2.28rem,9vw,3.8rem)}
  .guide{display:flex;flex-direction:column;gap:28px;align-items:stretch;padding:64px 0}
  .guide h2,.plan h2,.film h2{font-size:clamp(1.9rem,7.1vw,2.5rem)}
- .guide fieldset{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:20px;position:relative;margin-bottom:82px}
- .step,.step:last-child{padding:10px 0;position:static;border:0}
- .step b{font-size:.95rem}.step:after{display:none}
+ .guide fieldset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;margin-top:20px}
+ .step,.step:last-child{display:contents;border:0}
+ .step b{font-size:.95rem;padding:13px 0;overflow-wrap:anywhere}.step:after{display:none}
+ .step:has(:focus-visible) b{outline:3px solid #e97610;outline-offset:2px}
  .step:has(:checked) b{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
- .step small{display:none}.step:has(:checked) small{display:block;position:absolute;left:0;top:100%;margin:7px 0;width:100%;max-width:none}
+ .step small{display:none}.step:has(:checked) small{display:block;grid-column:1 / -1;grid-row:2;margin-top:7px;max-width:none}
  .sample{padding:32px 0;border-radius:26px}.sample .screen{width:min(68vw,250px)}
  .plan{padding:54px 0}.plan .wrap{grid-template-columns:1fr;gap:20px}
  footer{align-items:flex-start;flex-direction:column;gap:15px}
@@ -107,5 +108,9 @@ footer{font-size:.86rem;color:var(--copy);padding:35px 0}
  .lead-action{flex-direction:column}.hero-body{padding:38px 0 58px}
  .reading .heading{padding:36px 0 40px}.foot{gap:15px}
 }
-@media(max-width:379px){.bar{justify-content:center}.links{width:100%;justify-content:center}.guide fieldset{margin-bottom:104px}}
+@media(max-width:505px){
+ .guide fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .step:has(:checked) small{grid-row:3}
+}
+@media(max-width:435px){.bar{justify-content:center}.links{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
